@@ -1,17 +1,28 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { langPaths, useTranslations } from '../../i18n';
+import { format, getApartments } from '../../lib/apartments';
 
 export const getStaticPaths = langPaths;
 
 const { lang } = Astro.params;
 const t = useTranslations(lang);
+const apartments = await getApartments(lang);
 ---
 <BaseLayout lang={lang}>
   <div class="container page">
     <h1>{t.home.heading}</h1>
     <p>{t.home.intro}</p>
-    <!-- Die beiden Wohnungen folgen in Schritt 5 -->
-    <section id="apartments" aria-label={t.nav.apartments}></section>
+
+    <!-- Vorläufige Liste – die Gestaltung mit großen Fotos folgt in Schritt 5 -->
+    <section id="apartments" aria-label={t.nav.apartments}>
+      {apartments.map((apt) => (
+        <article>
+          <h2>{apt.text.data.name}</h2>
+          <p>{apt.text.data.location} · {apt.sizeSqm} {t.apartment.sqm} · {format(t.apartment.guestsUpTo, { n: apt.maxGuests })}</p>
+          <p>{apt.text.data.teaser}</p>
+        </article>
+      ))}
+    </section>
   </div>
 </BaseLayout>

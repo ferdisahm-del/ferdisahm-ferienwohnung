@@ -1,0 +1,24 @@
+{
+  "order": 1,
+  "country": "DE",
+  "sizeSqm": 55,
+  "maxGuests": 4,
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "address": "Musterstraße 1, 12345 Musterort, Deutschland",
+  "lat": 54.0,
+  "lng": 14.0,
+  "coverImage": "../../assets/photos/germany/cover.jpg",
+  "coverAlt": "Wohnung Deutschland – Titelfoto (Platzhalter)",
+  "gallery": [
+    { "image": "../../assets/photos/germany/gallery-1.jpg", "alt": "Wohnung Deutschland – Foto 1 (Platzhalter)" },
+    { "image": "../../assets/photos/germany/gallery-2.jpg", "alt": "Wohnung Deutschland – Foto 2 (Platzhalter)" },
+    { "image": "../../assets/photos/germany/gallery-3.jpg", "alt": "Wohnung Deutschland – Foto 3 (Platzhalter)" },
+    { "image": "../../assets/photos/germany/gallery-4.jpg", "alt": "Wohnung Deutschland – Foto 4 (Platzhalter)" }
+  ],
+  "amenities": ["wifi", "kitchen", "dishwasher", "washingMachine", "balcony", "parking", "linens", "tv", "heating", "nonSmoking"],
+  "smoobu": {
+    "bookingCode": "",
+    "calendarCode": ""
+  }
+}

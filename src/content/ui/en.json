@@ -32,5 +32,30 @@
     "privacy": "Privacy policy",
     "terms": "Booking and cancellation terms"
   },
-  "comingSoon": "Placeholder: this content will follow soon."
+  "comingSoon": "Placeholder: this content will follow soon.",
+  "apartment": {
+    "sizeSqm": "Living space",
+    "sqm": "m²",
+    "maxGuests": "Guests",
+    "guestsUpTo": "up to {n} guests",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "amenities": "Amenities",
+    "location": "Location",
+    "details": "View"
+  },
+  "amenities": {
+    "wifi": "Wi-Fi",
+    "kitchen": "Fully equipped kitchen",
+    "dishwasher": "Dishwasher",
+    "washingMachine": "Washing machine",
+    "balcony": "Balcony or terrace",
+    "parking": "Parking",
+    "linens": "Bed linen & towels",
+    "tv": "TV",
+    "heating": "Heating",
+    "nonSmoking": "Non-smoking",
+    "babyCot": "Baby cot",
+    "petsAllowed": "Pets allowed"
+  }
 }

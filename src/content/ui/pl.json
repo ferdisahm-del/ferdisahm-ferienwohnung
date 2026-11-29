@@ -32,5 +32,30 @@
     "privacy": "Polityka prywatności",
     "terms": "Warunki rezerwacji i anulowania"
   },
-  "comingSoon": "Tekst zastępczy: ta treść pojawi się wkrótce."
+  "comingSoon": "Tekst zastępczy: ta treść pojawi się wkrótce.",
+  "apartment": {
+    "sizeSqm": "Powierzchnia",
+    "sqm": "m²",
+    "maxGuests": "Osoby",
+    "guestsUpTo": "do {n} osób",
+    "bedrooms": "Sypialnie",
+    "bathrooms": "Łazienki",
+    "amenities": "Wyposażenie",
+    "location": "Lokalizacja",
+    "details": "Zobacz"
+  },
+  "amenities": {
+    "wifi": "Wi-Fi",
+    "kitchen": "W pełni wyposażona kuchnia",
+    "dishwasher": "Zmywarka",
+    "washingMachine": "Pralka",
+    "balcony": "Balkon lub taras",
+    "parking": "Parking",
+    "linens": "Pościel i ręczniki",
+    "tv": "Telewizor",
+    "heating": "Ogrzewanie",
+    "nonSmoking": "Apartament dla niepalących",
+    "babyCot": "Łóżeczko dziecięce",
+    "petsAllowed": "Zwierzęta dozwolone"
+  }
 }

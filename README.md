@@ -47,3 +47,24 @@ speichern, `languageName` auf `"Français"` und `order` auf `4` setzen und die T
 Fehlende Texte werden automatisch aus der Standardsprache übernommen. Am Code muss nichts geändert werden.
 
 Die Adresse `/` leitet auf die Standardsprache weiter (`public/_redirects` für Cloudflare).
+
+## Wohnungen
+
+Jede Wohnung besteht aus zwei Teilen:
+
+1. **Gemeinsame Daten** (gleich in allen Sprachen): `src/content/apartments/<wohnung>.json`
+   – Größe, Personen, Zimmer, Adresse, Koordinaten, Fotos, Ausstattung, Smoobu-Codes.
+   Der Dateiname (z. B. `germany`) wird Teil der Adresse der Wohnung.
+2. **Texte pro Sprache:** `src/content/apartment-texts/<sprache>/<wohnung>.md`
+   – Name, Ort, Kurztext (Kopfbereich zwischen `---`) und darunter die ausführliche Beschreibung.
+   Fehlt eine Sprache, werden die Texte der Standardsprache angezeigt.
+
+**Fotos** liegen in `src/assets/photos/<wohnung>/` und werden beim Bauen automatisch verkleinert
+und in moderne Formate umgewandelt. Die aktuellen Fotos sind Platzhalter.
+
+**Ausstattung:** Erlaubt sind die Merkmale, die in `src/content/ui/de.json` unter `amenities` stehen.
+Neues Merkmal = dort eine Zeile ergänzen (und die Übersetzung in den anderen Sprachdateien).
+
+**Prüfung:** Das Schema in `src/content.config.ts` prüft beim Bauen alle Angaben. Ist etwas falsch
+(z. B. Text statt Zahl, unbekannte Ausstattung, Foto fehlt), bricht `npm run build` mit einer Meldung ab,
+die genau sagt, welche Datei und welches Feld betroffen ist.

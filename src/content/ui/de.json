@@ -32,5 +32,30 @@
     "privacy": "Datenschutzerklärung",
     "terms": "Buchungs- und Stornobedingungen"
   },
-  "comingSoon": "Platzhalter: Dieser Inhalt folgt in Kürze."
+  "comingSoon": "Platzhalter: Dieser Inhalt folgt in Kürze.",
+  "apartment": {
+    "sizeSqm": "Wohnfläche",
+    "sqm": "m²",
+    "maxGuests": "Personen",
+    "guestsUpTo": "bis {n} Personen",
+    "bedrooms": "Schlafzimmer",
+    "bathrooms": "Badezimmer",
+    "amenities": "Ausstattung",
+    "location": "Lage",
+    "details": "Ansehen"
+  },
+  "amenities": {
+    "wifi": "WLAN",
+    "kitchen": "Voll ausgestattete Küche",
+    "dishwasher": "Geschirrspüler",
+    "washingMachine": "Waschmaschine",
+    "balcony": "Balkon oder Terrasse",
+    "parking": "Parkplatz",
+    "linens": "Bettwäsche & Handtücher",
+    "tv": "Fernseher",
+    "heating": "Heizung",
+    "nonSmoking": "Nichtraucherwohnung",
+    "babyCot": "Kinderbett",
+    "petsAllowed": "Haustiere erlaubt"
+  }
 }
