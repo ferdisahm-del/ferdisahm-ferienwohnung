@@ -1,0 +1,15 @@
+{
+  "languageName": "English",
+  "order": 3,
+  "site": {
+    "title": "Holiday Apartments",
+    "description": "Two holiday apartments in Germany and Poland – discover, compare and book directly."
+  },
+  "languageSwitcher": {
+    "label": "Choose language"
+  },
+  "home": {
+    "heading": "Welcome",
+    "intro": "Placeholder text: both apartments will be introduced here soon."
+  }
+}

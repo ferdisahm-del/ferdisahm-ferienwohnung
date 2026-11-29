@@ -1,0 +1,42 @@
+---
+/**
+ * Grundlayout für alle Seiten: <head>, Sprachumschalter, Inhalt.
+ * Kopf- und Fußzeile werden in Schritt 3 gestaltet.
+ */
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { defaultLang, languages, localizePath, useTranslations } from '../i18n';
+
+interface Props {
+  lang: string;
+  title?: string;
+  description?: string;
+}
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+const pageTitle = title ? `${title} | ${t.site.title}` : t.site.title;
+const pageDescription = description ?? t.site.description;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {languages.map((code) => (
+      <link rel="alternate" hreflang={code} href={new URL(localizePath(path, code), Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, defaultLang), Astro.site)} />
+  </head>
+  <body>
+    <header>
+      <LanguageSwitcher lang={lang} />
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

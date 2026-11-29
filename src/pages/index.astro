@@ -1,16 +1,24 @@
 ---
-// Vorläufige Startseite – wird in Schritt 2 durch die mehrsprachige Struktur ersetzt.
+/**
+ * Die Adresse "/" leitet auf die Standardsprache weiter (z. B. /de/).
+ * Auf Cloudflare übernimmt das zusätzlich die Datei public/_redirects (schneller, ohne Flackern).
+ */
+import { defaultLang, languages, languageName } from '../i18n';
+const target = `/${defaultLang}/`;
 ---
 <!doctype html>
-<html lang="de">
+<html lang={defaultLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ferienwohnungen</title>
-    <meta name="description" content="Zwei Ferienwohnungen in Deutschland und Polen." />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <meta name="robots" content="noindex" />
   </head>
   <body>
-    <h1>Ferienwohnungen</h1>
-    <p>Das Grundgerüst läuft. 🎉</p>
+    <ul>
+      {languages.map((code) => <li><a href={`/${code}/`} lang={code}>{languageName(code)}</a></li>)}
+    </ul>
   </body>
 </html>

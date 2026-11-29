@@ -1,0 +1,26 @@
+---
+import { languages, languageName, localizePath, useTranslations } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<nav class="lang-switcher" aria-label={t.languageSwitcher.label}>
+  <ul>
+    {languages.map((code) => (
+      <li>
+        <a
+          href={localizePath(Astro.url.pathname, code)}
+          hreflang={code}
+          lang={code}
+          aria-current={code === lang ? 'true' : undefined}
+          title={languageName(code)}
+        >
+          {code.toUpperCase()}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

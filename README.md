@@ -29,3 +29,20 @@ Dann im Browser <http://localhost:4321> öffnen. Beenden mit `Strg + C`.
 
 - `src/pages/` – Seiten der Website
 - `public/` – Dateien, die unverändert ausgeliefert werden (z. B. Favicon)
+- `src/content/` – alle Inhalte (getrennt vom Code)
+  - `settings.json` – allgemeine Einstellungen, z. B. die Standardsprache
+  - `ui/<sprache>.json` – Oberflächentexte pro Sprache (Menü, Buttons …)
+- `src/i18n/` – Logik für die Mehrsprachigkeit
+- `src/layouts/` – Grundlayout aller Seiten
+- `src/components/` – wiederverwendbare Bausteine (z. B. Sprachumschalter)
+
+## Sprachen
+
+Jede Datei in `src/content/ui/` ist eine Sprache. Die Seite erscheint automatisch unter `/<code>/`
+(z. B. `/de/`, `/pl/`, `/en/`).
+
+**Neue Sprache hinzufügen (z. B. Französisch):** `src/content/ui/en.json` kopieren, als `fr.json`
+speichern, `languageName` auf `"Français"` und `order` auf `4` setzen und die Texte übersetzen.
+Fehlende Texte werden automatisch aus der Standardsprache übernommen. Am Code muss nichts geändert werden.
+
+Die Adresse `/` leitet auf die Standardsprache weiter (`public/_redirects` für Cloudflare).

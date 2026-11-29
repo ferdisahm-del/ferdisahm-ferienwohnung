@@ -1,0 +1,15 @@
+{
+  "languageName": "Deutsch",
+  "order": 1,
+  "site": {
+    "title": "Ferienwohnungen",
+    "description": "Zwei Ferienwohnungen in Deutschland und Polen – entdecken, vergleichen und direkt buchen."
+  },
+  "languageSwitcher": {
+    "label": "Sprache wählen"
+  },
+  "home": {
+    "heading": "Willkommen",
+    "intro": "Platzhaltertext: Hier stellen sich bald die beiden Ferienwohnungen vor."
+  }
+}

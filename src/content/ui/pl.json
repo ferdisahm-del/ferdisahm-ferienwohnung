@@ -1,0 +1,15 @@
+{
+  "languageName": "Polski",
+  "order": 2,
+  "site": {
+    "title": "Apartamenty wakacyjne",
+    "description": "Dwa apartamenty wakacyjne w Niemczech i w Polsce – odkryj, porównaj i zarezerwuj bezpośrednio."
+  },
+  "languageSwitcher": {
+    "label": "Wybierz język"
+  },
+  "home": {
+    "heading": "Witamy",
+    "intro": "Tekst zastępczy: wkrótce przedstawimy tutaj oba apartamenty."
+  }
+}
