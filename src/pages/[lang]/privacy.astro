@@ -1,0 +1,8 @@
+---
+import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import { langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+---
+<PlaceholderPage lang={lang} page="privacy" />

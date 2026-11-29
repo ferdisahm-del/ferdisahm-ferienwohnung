@@ -11,5 +11,26 @@
   "home": {
     "heading": "Welcome",
     "intro": "Placeholder text: both apartments will be introduced here soon."
-  }
+  },
+  "skipLink": "Skip to content",
+  "nav": {
+    "label": "Main menu",
+    "apartments": "Apartments",
+    "compare": "Compare",
+    "contact": "Contact"
+  },
+  "footer": {
+    "label": "Legal",
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "terms": "Booking & cancellation terms"
+  },
+  "pages": {
+    "compare": "Compare the apartments",
+    "contact": "Contact",
+    "imprint": "Legal notice",
+    "privacy": "Privacy policy",
+    "terms": "Booking and cancellation terms"
+  },
+  "comingSoon": "Placeholder: this content will follow soon."
 }

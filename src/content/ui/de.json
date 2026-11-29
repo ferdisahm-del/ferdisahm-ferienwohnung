@@ -11,5 +11,26 @@
   "home": {
     "heading": "Willkommen",
     "intro": "Platzhaltertext: Hier stellen sich bald die beiden Ferienwohnungen vor."
-  }
+  },
+  "skipLink": "Zum Inhalt springen",
+  "nav": {
+    "label": "Hauptmenü",
+    "apartments": "Wohnungen",
+    "compare": "Vergleich",
+    "contact": "Kontakt"
+  },
+  "footer": {
+    "label": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "Buchungs- & Stornobedingungen"
+  },
+  "pages": {
+    "compare": "Wohnungen im Vergleich",
+    "contact": "Kontakt",
+    "imprint": "Impressum",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Buchungs- und Stornobedingungen"
+  },
+  "comingSoon": "Platzhalter: Dieser Inhalt folgt in Kürze."
 }

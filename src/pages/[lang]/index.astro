@@ -8,6 +8,10 @@ const { lang } = Astro.params;
 const t = useTranslations(lang);
 ---
 <BaseLayout lang={lang}>
-  <h1>{t.home.heading}</h1>
-  <p>{t.home.intro}</p>
+  <div class="container page">
+    <h1>{t.home.heading}</h1>
+    <p>{t.home.intro}</p>
+    <!-- Die beiden Wohnungen folgen in Schritt 5 -->
+    <section id="apartments" aria-label={t.nav.apartments}></section>
+  </div>
 </BaseLayout>

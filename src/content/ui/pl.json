@@ -11,5 +11,26 @@
   "home": {
     "heading": "Witamy",
     "intro": "Tekst zastępczy: wkrótce przedstawimy tutaj oba apartamenty."
-  }
+  },
+  "skipLink": "Przejdź do treści",
+  "nav": {
+    "label": "Menu główne",
+    "apartments": "Apartamenty",
+    "compare": "Porównanie",
+    "contact": "Kontakt"
+  },
+  "footer": {
+    "label": "Informacje prawne",
+    "imprint": "Nota prawna",
+    "privacy": "Ochrona danych",
+    "terms": "Warunki rezerwacji i anulowania"
+  },
+  "pages": {
+    "compare": "Porównanie apartamentów",
+    "contact": "Kontakt",
+    "imprint": "Nota prawna",
+    "privacy": "Polityka prywatności",
+    "terms": "Warunki rezerwacji i anulowania"
+  },
+  "comingSoon": "Tekst zastępczy: ta treść pojawi się wkrótce."
 }

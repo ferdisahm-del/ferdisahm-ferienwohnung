@@ -1,0 +1,154 @@
+/*
+ * Grundgestaltung der Website (mobile first).
+ * Farben, Schriften und Abstände stehen als Variablen ganz oben –
+ * so lassen sie sich später leicht an das Figma-Design anpassen.
+ */
+
+/* Schriften werden lokal ausgeliefert (kein Google-Server) – eingebunden in src/layouts/BaseLayout.astro. */
+
+:root {
+  /* Farben */
+  --color-bg: #f7f5f1;
+  --color-surface: #ffffff;
+  --color-text: #1f2421;
+  --color-muted: #5a615c;
+  --color-accent: #2f3a33;
+  --color-accent-contrast: #f7f5f1;
+  --color-border: #e2ddd4;
+
+  /* Schriften */
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  /* Abstände und Breiten */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --gutter: 1rem;
+  --max-width: 72rem;
+  --radius: 4px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+/* ---------- Grundlagen ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 var(--space-3);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw + 1rem, 3.75rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+  max-width: 65ch;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Inhalt mittig mit Seitenabstand */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Nur für Screenreader sichtbar */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* "Zum Inhalt springen" erscheint nur bei Tastaturbedienung */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -3rem;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* Platzhalterseiten */
+.page {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.placeholder {
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted);
+}

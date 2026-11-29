@@ -1,0 +1,85 @@
+---
+import { useTranslations } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+
+const links = [
+  { href: `/${lang}/contact/`, label: t.nav.contact },
+  { href: `/${lang}/terms/`, label: t.footer.terms },
+  { href: `/${lang}/privacy/`, label: t.footer.privacy },
+  { href: `/${lang}/imprint/`, label: t.footer.imprint },
+];
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <nav aria-label={t.footer.label}>
+      <ul>
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="copy">© {year} {t.site.title}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .copy {
+    margin: 0;
+  }
+
+  /* Ab Tablet: Links nebeneinander (mit Umbruch, falls der Platz nicht reicht) */
+  @media (min-width: 48rem) {
+    ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: var(--space-4);
+    }
+  }
+
+  /* Ab Laptop: Links und Copyright in einer Zeile */
+  @media (min-width: 64rem) {
+    .inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

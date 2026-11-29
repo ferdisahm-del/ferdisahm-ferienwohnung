@@ -34,7 +34,8 @@ Dann im Browser <http://localhost:4321> öffnen. Beenden mit `Strg + C`.
   - `ui/<sprache>.json` – Oberflächentexte pro Sprache (Menü, Buttons …)
 - `src/i18n/` – Logik für die Mehrsprachigkeit
 - `src/layouts/` – Grundlayout aller Seiten
-- `src/components/` – wiederverwendbare Bausteine (z. B. Sprachumschalter)
+- `src/components/` – wiederverwendbare Bausteine (Kopfzeile, Fußzeile, Sprachumschalter …)
+- `src/styles/global.css` – Grundgestaltung; Farben, Schriften und Abstände stehen ganz oben als Variablen
 
 ## Sprachen
 

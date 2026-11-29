@@ -1,9 +1,14 @@
 ---
 /**
- * Grundlayout für alle Seiten: <head>, Sprachumschalter, Inhalt.
- * Kopf- und Fußzeile werden in Schritt 3 gestaltet.
+ * Grundlayout für alle Seiten: <head>, Kopfzeile, Inhalt, Fußzeile.
  */
-import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+// Schriften lokal einbinden. Der Browser lädt nur die Zeichensätze, die eine Seite wirklich braucht.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-ext-500.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { defaultLang, languages, localizePath, useTranslations } from '../i18n';
 
 interface Props {
@@ -24,6 +29,7 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#f7f5f1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
     {languages.map((code) => (
@@ -32,11 +38,11 @@ const path = Astro.url.pathname;
     <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, defaultLang), Astro.site)} />
   </head>
   <body>
-    <header>
-      <LanguageSwitcher lang={lang} />
-    </header>
-    <main>
+    <a class="skip-link" href="#main">{t.skipLink}</a>
+    <SiteHeader lang={lang} />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
+    <SiteFooter lang={lang} />
   </body>
 </html>

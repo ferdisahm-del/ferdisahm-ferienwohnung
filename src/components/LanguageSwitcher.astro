@@ -16,11 +16,44 @@ const t = useTranslations(lang);
           hreflang={code}
           lang={code}
           aria-current={code === lang ? 'true' : undefined}
-          title={languageName(code)}
         >
-          {code.toUpperCase()}
+          <span aria-hidden="true">{code.toUpperCase()}</span>
+          <span class="visually-hidden">{languageName(code)}</span>
         </a>
       </li>
     ))}
   </ul>
 </nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem; /* große Tippfläche für Finger */
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--color-muted);
+    border-radius: var(--radius);
+  }
+
+  a:hover {
+    color: var(--color-text);
+  }
+
+  a[aria-current='true'] {
+    color: var(--color-text);
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+</style>

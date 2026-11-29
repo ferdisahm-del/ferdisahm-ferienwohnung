@@ -1,0 +1,19 @@
+---
+/** Vorläufige Seite, bis der echte Inhalt in einem späteren Schritt eingebaut wird. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  lang: string;
+  page: 'compare' | 'contact' | 'imprint' | 'privacy' | 'terms';
+}
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const title = t.pages[page];
+---
+<BaseLayout lang={lang} title={title}>
+  <div class="container page">
+    <h1>{title}</h1>
+    <p class="placeholder">{t.comingSoon}</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const current = Astro.url.pathname;
+
+const links = [
+  { href: `/${lang}/#apartments`, label: t.nav.apartments, match: `/${lang}/` },
+  { href: `/${lang}/compare/`, label: t.nav.compare, match: `/${lang}/compare/` },
+  { href: `/${lang}/contact/`, label: t.nav.contact, match: `/${lang}/contact/` },
+];
+---
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href={`/${lang}/`}>{t.site.title}</a>
+    <nav class="main-nav" aria-label={t.nav.label}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={current === link.match ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="langs">
+      <LanguageSwitcher lang={lang} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Handy/Tablet: oben Name + Sprachen, darunter das Menü */
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand langs'
+      'nav   nav';
+    align-items: center;
+    column-gap: var(--space-3);
+    padding-block: var(--space-3) var(--space-2);
+  }
+
+  .brand {
+    grid-area: brand;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .main-nav {
+    grid-area: nav;
+  }
+
+  .langs {
+    grid-area: langs;
+  }
+
+  .main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-nav a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .main-nav a:hover,
+  .main-nav a[aria-current='page'] {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  /* Ab Laptop-Breite: alles in einer Zeile */
+  @media (min-width: 64rem) {
+    .inner {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'brand nav langs';
+      column-gap: var(--space-5);
+      padding-block: var(--space-3);
+    }
+
+    .main-nav ul {
+      justify-content: flex-end;
+      margin: 0;
+    }
+  }
+</style>
